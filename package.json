@@ -1,0 +1,19 @@
+{
+  "name": "playground-api",
+  "version": "1.0.0",
+  "description": "Syntetické rezervační API pro živé demo: sklad, rezervace a alternativy.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "src/server.mjs",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "metric": "node metric/evaluate.mjs",
+    "workflows:compile": "gh aw compile goal-review issue-triage --strict",
+    "workflows:validate": "gh aw validate goal-review issue-triage --strict"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

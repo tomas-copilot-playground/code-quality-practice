@@ -1,0 +1,42 @@
+name: Požadavek na funkci
+description: Nová, testovatelná schopnost rezervačního API (jen syntetická data).
+title: "[Funkce] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Používejte jen syntetická data. Odkažte na zdroj v repozitáři, aby šel důkaz ověřit.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Důkazy
+      description: Který ticket, log nebo rozhodnutí požadavek podporuje?
+      placeholder: "- docs/sup-4102.md – ..."
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Výsledek
+      description: Co má být nově možné?
+      placeholder: Prodavač může...
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Akceptační kritéria
+      description: Pozorovatelné a testovatelné chování.
+      placeholder: |
+        - Když...
+        - Pak...
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Mimo rozsah
+      description: Co tato změna dělat nesmí?
+    validations:
+      required: true

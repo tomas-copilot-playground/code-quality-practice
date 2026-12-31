@@ -1,0 +1,151 @@
+{
+  "schema": "playground-api/alternative-cases@1",
+  "synthetic": true,
+  "description": "Zmrazené syntetické konfliktní případy (HTTP 409) pro offline hodnocení výběru alternativy. Soubor neupravujte: jeho kanonický sha256 je zapsaný v metric/policy.json a harness při změně odmítne hodnotit.",
+  "cases": [
+    {
+      "id": "C01",
+      "note": "Výchozí katalog: vyprodaná sluchátka, jedna alternativa pokryje 1 kus.",
+      "request": { "sku": "SKU-001", "quantity": 1 },
+      "products": [
+        { "sku": "SKU-001", "name": "Sluchátka Vltava ANC", "category": "audio", "available": 0 },
+        { "sku": "SKU-002", "name": "Sluchátka Morava Lite", "category": "audio", "available": 4 },
+        { "sku": "SKU-003", "name": "Telefon Sněžka 5G", "category": "phone", "available": 0 },
+        { "sku": "SKU-004", "name": "Telefon Ještěd Mini", "category": "phone", "available": 6 },
+        { "sku": "SKU-005", "name": "Hodinky Šumava Sport", "category": "watch", "available": 0 }
+      ]
+    },
+    {
+      "id": "C02",
+      "note": "Výchozí katalog: vyprodaný telefon, alternativa pokryje 2 kusy.",
+      "request": { "sku": "SKU-003", "quantity": 2 },
+      "products": [
+        { "sku": "SKU-001", "name": "Sluchátka Vltava ANC", "category": "audio", "available": 0 },
+        { "sku": "SKU-002", "name": "Sluchátka Morava Lite", "category": "audio", "available": 4 },
+        { "sku": "SKU-003", "name": "Telefon Sněžka 5G", "category": "phone", "available": 0 },
+        { "sku": "SKU-004", "name": "Telefon Ještěd Mini", "category": "phone", "available": 6 },
+        { "sku": "SKU-005", "name": "Hodinky Šumava Sport", "category": "watch", "available": 0 }
+      ]
+    },
+    {
+      "id": "C03",
+      "note": "Výchozí katalog: hodinky nemají v kategorii žádnou alternativu.",
+      "request": { "sku": "SKU-005", "quantity": 1 },
+      "products": [
+        { "sku": "SKU-001", "name": "Sluchátka Vltava ANC", "category": "audio", "available": 0 },
+        { "sku": "SKU-002", "name": "Sluchátka Morava Lite", "category": "audio", "available": 4 },
+        { "sku": "SKU-003", "name": "Telefon Sněžka 5G", "category": "phone", "available": 0 },
+        { "sku": "SKU-004", "name": "Telefon Ještěd Mini", "category": "phone", "available": 6 },
+        { "sku": "SKU-005", "name": "Hodinky Šumava Sport", "category": "watch", "available": 0 }
+      ]
+    },
+    {
+      "id": "C04",
+      "note": "Výchozí katalog: chybí 1 kus SKU-002 a druhá sluchátka jsou vyprodaná.",
+      "request": { "sku": "SKU-002", "quantity": 5 },
+      "products": [
+        { "sku": "SKU-001", "name": "Sluchátka Vltava ANC", "category": "audio", "available": 0 },
+        { "sku": "SKU-002", "name": "Sluchátka Morava Lite", "category": "audio", "available": 4 },
+        { "sku": "SKU-003", "name": "Telefon Sněžka 5G", "category": "phone", "available": 0 },
+        { "sku": "SKU-004", "name": "Telefon Ještěd Mini", "category": "phone", "available": 6 },
+        { "sku": "SKU-005", "name": "Hodinky Šumava Sport", "category": "watch", "available": 0 }
+      ]
+    },
+    {
+      "id": "C05",
+      "note": "Výchozí katalog: alternativa existuje, ale nepokryje celé množství.",
+      "request": { "sku": "SKU-001", "quantity": 5 },
+      "products": [
+        { "sku": "SKU-001", "name": "Sluchátka Vltava ANC", "category": "audio", "available": 0 },
+        { "sku": "SKU-002", "name": "Sluchátka Morava Lite", "category": "audio", "available": 4 },
+        { "sku": "SKU-003", "name": "Telefon Sněžka 5G", "category": "phone", "available": 0 },
+        { "sku": "SKU-004", "name": "Telefon Ještěd Mini", "category": "phone", "available": 6 },
+        { "sku": "SKU-005", "name": "Hodinky Šumava Sport", "category": "watch", "available": 0 }
+      ]
+    },
+    {
+      "id": "C06",
+      "note": "Prodejna s více telefony: dvě alternativy mají shodnou nejvyšší zásobu.",
+      "request": { "sku": "SKU-003", "quantity": 2 },
+      "products": [
+        { "sku": "SKU-002", "name": "Sluchátka Morava Lite", "category": "audio", "available": 4 },
+        { "sku": "SKU-003", "name": "Telefon Sněžka 5G", "category": "phone", "available": 0 },
+        { "sku": "SKU-004", "name": "Telefon Ještěd Mini", "category": "phone", "available": 2 },
+        { "sku": "SKU-006", "name": "Telefon Radhošť Max", "category": "phone", "available": 9 },
+        { "sku": "SKU-007", "name": "Telefon Lysá hora Pro", "category": "phone", "available": 9 }
+      ]
+    },
+    {
+      "id": "C07",
+      "note": "Prodejna s reproduktorem: první alternativa podle SKU skoro vyprodá zásobu.",
+      "request": { "sku": "SKU-001", "quantity": 3 },
+      "products": [
+        { "sku": "SKU-001", "name": "Sluchátka Vltava ANC", "category": "audio", "available": 0 },
+        { "sku": "SKU-002", "name": "Sluchátka Morava Lite", "category": "audio", "available": 4 },
+        { "sku": "SKU-004", "name": "Telefon Ještěd Mini", "category": "phone", "available": 6 },
+        { "sku": "SKU-008", "name": "Reproduktor Kapka Go", "category": "audio", "available": 10 }
+      ]
+    },
+    {
+      "id": "C08",
+      "note": "Prodejna s druhými hodinkami: jediná alternativa pokryje 2 kusy.",
+      "request": { "sku": "SKU-005", "quantity": 2 },
+      "products": [
+        { "sku": "SKU-004", "name": "Telefon Ještěd Mini", "category": "phone", "available": 6 },
+        { "sku": "SKU-005", "name": "Hodinky Šumava Sport", "category": "watch", "available": 0 },
+        { "sku": "SKU-009", "name": "Hodinky Krkonoše Fit", "category": "watch", "available": 3 }
+      ]
+    },
+    {
+      "id": "C09",
+      "note": "Prodejna s druhými hodinkami: alternativa nepokryje 4 kusy, telefon je jiná kategorie.",
+      "request": { "sku": "SKU-005", "quantity": 4 },
+      "products": [
+        { "sku": "SKU-004", "name": "Telefon Ještěd Mini", "category": "phone", "available": 6 },
+        { "sku": "SKU-005", "name": "Hodinky Šumava Sport", "category": "watch", "available": 0 },
+        { "sku": "SKU-009", "name": "Hodinky Krkonoše Fit", "category": "watch", "available": 3 }
+      ]
+    },
+    {
+      "id": "C10",
+      "note": "Požadovaná položka má 1 kus, zákazník chce 3; pokryje je jen jiný telefon.",
+      "request": { "sku": "SKU-004", "quantity": 3 },
+      "products": [
+        { "sku": "SKU-003", "name": "Telefon Sněžka 5G", "category": "phone", "available": 0 },
+        { "sku": "SKU-004", "name": "Telefon Ještěd Mini", "category": "phone", "available": 1 },
+        { "sku": "SKU-006", "name": "Telefon Radhošť Max", "category": "phone", "available": 5 }
+      ]
+    },
+    {
+      "id": "C11",
+      "note": "Telefonů je hodně, ale zákazník chce sluchátka; nabídnout se smí jen audio.",
+      "request": { "sku": "SKU-001", "quantity": 2 },
+      "products": [
+        { "sku": "SKU-001", "name": "Sluchátka Vltava ANC", "category": "audio", "available": 0 },
+        { "sku": "SKU-002", "name": "Sluchátka Morava Lite", "category": "audio", "available": 3 },
+        { "sku": "SKU-004", "name": "Telefon Ještěd Mini", "category": "phone", "available": 20 },
+        { "sku": "SKU-008", "name": "Reproduktor Kapka Go", "category": "audio", "available": 0 }
+      ]
+    },
+    {
+      "id": "C12",
+      "note": "Dvě platné alternativy s různou zásobou; nejmenší zásoba je nejhorší volba.",
+      "request": { "sku": "SKU-003", "quantity": 2 },
+      "products": [
+        { "sku": "SKU-003", "name": "Telefon Sněžka 5G", "category": "phone", "available": 0 },
+        { "sku": "SKU-004", "name": "Telefon Ještěd Mini", "category": "phone", "available": 8 },
+        { "sku": "SKU-006", "name": "Telefon Radhošť Max", "category": "phone", "available": 3 }
+      ]
+    },
+    {
+      "id": "C13",
+      "note": "Hranice: alternativa má přesně požadované množství (8 z 8).",
+      "request": { "sku": "SKU-004", "quantity": 8 },
+      "products": [
+        { "sku": "SKU-004", "name": "Telefon Ještěd Mini", "category": "phone", "available": 7 },
+        { "sku": "SKU-006", "name": "Telefon Radhošť Max", "category": "phone", "available": 8 },
+        { "sku": "SKU-007", "name": "Telefon Lysá hora Pro", "category": "phone", "available": 2 }
+      ]
+    }
+  ]
+}

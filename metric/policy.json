@@ -1,0 +1,9 @@
+{
+  "metric": "headroom",
+  "cases": "metric/cases.json",
+  "casesSha256": "d1e16df8bab62ae68d519200bfe6ddf4f3fc06206d788f2987d89dd105120c9b",
+  "baseline": "metric/baseline.mjs",
+  "minHeadroomGain": 0.5,
+  "maxCandidates": 5,
+  "timeoutMs": 3000
+}

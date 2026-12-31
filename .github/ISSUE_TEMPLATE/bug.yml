@@ -1,0 +1,28 @@
+name: Chyba
+description: Stávající chování porušuje popsaný kontrakt API.
+title: "[Chyba] "
+labels: []
+body:
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reprodukce
+      description: Přesný požadavek (např. curl) a výchozí stav (čerstvě spuštěné API?).
+      placeholder: |
+        curl -s -X POST http://127.0.0.1:4311/reservations -H "content-type: application/json" -d '{"sku":"SKU-002","quantity":1}'
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Skutečný výsledek
+      description: Stavový kód a tělo odpovědi.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Očekávaný výsledek
+      description: Které pravidlo kontraktu (README, sekce API) je porušené?
+    validations:
+      required: true
