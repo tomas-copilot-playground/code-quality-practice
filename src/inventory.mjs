@@ -1,4 +1,5 @@
 import { seedProducts } from "./catalog.mjs";
+import { chooseAlternative } from "./alternatives.mjs";
 
 function copyProduct({ sku, name, category, available }) {
   return { sku, name, category, available };
@@ -33,6 +34,7 @@ export function createInventory(products = seedProducts()) {
       return { status: 404, body: { error: "unknown sku" } };
     }
     if (item.available < input.quantity) {
+      const alternative = chooseAlternative(listProducts(), input);
       return { status: 409, body: { error: "insufficient stock", available: item.available } };
     }
 
